@@ -3,7 +3,7 @@ name: BTC Weekly Data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '5,35 0 * * 1'
+    - cron: '5,35 15 * * 0'
 
 permissions:
   contents: write
@@ -31,11 +31,10 @@ jobs:
           now = datetime.now(kst)
 
           boundary = (now - timedelta(days=now.weekday())).replace(
-              hour=9, minute=0, second=0, microsecond=0
+              hour=0, minute=0, second=0, microsecond=0
           )
 
-          if now < boundary:
-              boundary -= timedelta(days=7)
+          expected = boundary - timedelta(days=7)
 
           url = "https://api.bithumb.com/v1/candles/weeks?market=KRW-BTC&count=200"
 
@@ -50,6 +49,8 @@ jobs:
           with urllib.request.urlopen(req, timeout=30) as response:
               raw = json.load(response)
 
+          assert isinstance(raw, list) and raw, "Invalid API response"
+
           candles = []
 
           for x in raw:
@@ -58,6 +59,9 @@ jobs:
               t = datetime.fromisoformat(
                   x["candle_date_time_kst"]
               ).replace(tzinfo=kst)
+
+              assert t.weekday() == 0
+              assert (t.hour, t.minute, t.second) == (0, 0, 0)
 
               if t >= boundary:
                   continue
@@ -74,14 +78,14 @@ jobs:
               assert all(
                   math.isfinite(c[k])
                   for k in ("open", "high", "low", "close", "volume")
-              )
+              ), "Invalid OHLCV"
 
               assert (
                   0 < c["low"]
                   <= min(c["open"], c["close"])
                   <= max(c["open"], c["close"])
                   <= c["high"]
-              )
+              ), "Invalid price range"
 
               assert c["volume"] >= 0
 
@@ -97,8 +101,14 @@ jobs:
 
           assert len(times) >= 50, "Insufficient weekly candles"
 
-          assert times[-1] == boundary - timedelta(days=7), \
+          print("Expected latest:", expected.isoformat())
+          print("Actual latest:", times[-1].isoformat())
+
+          assert times[-1] == expected, \
               "Latest confirmed weekly candle missing"
+
+          assert len(times) == len(set(times)), \
+              "Duplicate weekly candles"
 
           assert all(
               b - a == timedelta(days=7)
@@ -108,7 +118,7 @@ jobs:
           data = {
               "market": "KRW-BTC",
               "timeframe": "1w",
-              "fetched_at_kst": now.isoformat(),
+              "fetched_at_kst": datetime.now(kst).isoformat(),
               "last_confirmed_candle": candles[-1]["date_time_kst"],
               "count": len(candles),
               "candles": candles
