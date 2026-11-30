@@ -1,0 +1,133 @@
+name: BTC Weekly Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5,35 0 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-weekly-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect confirmed weekly candles
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          import math
+          from datetime import datetime, timedelta, timezone
+
+          kst = timezone(timedelta(hours=9))
+          now = datetime.now(kst)
+
+          boundary = (now - timedelta(days=now.weekday())).replace(
+              hour=9, minute=0, second=0, microsecond=0
+          )
+
+          if now < boundary:
+              boundary -= timedelta(days=7)
+
+          url = "https://api.bithumb.com/v1/candles/weeks?market=KRW-BTC&count=200"
+
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/json",
+                  "User-Agent": "btc-weekly-collector"
+              }
+          )
+
+          with urllib.request.urlopen(req, timeout=30) as response:
+              raw = json.load(response)
+
+          candles = []
+
+          for x in raw:
+              assert x["market"] == "KRW-BTC"
+
+              t = datetime.fromisoformat(
+                  x["candle_date_time_kst"]
+              ).replace(tzinfo=kst)
+
+              if t >= boundary:
+                  continue
+
+              c = {
+                  "date_time_kst": t.isoformat(),
+                  "open": x["opening_price"],
+                  "high": x["high_price"],
+                  "low": x["low_price"],
+                  "close": x["trade_price"],
+                  "volume": x["candle_acc_trade_volume"]
+              }
+
+              assert all(
+                  math.isfinite(c[k])
+                  for k in ("open", "high", "low", "close", "volume")
+              )
+
+              assert (
+                  0 < c["low"]
+                  <= min(c["open"], c["close"])
+                  <= max(c["open"], c["close"])
+                  <= c["high"]
+              )
+
+              assert c["volume"] >= 0
+
+              candles.append(c)
+
+          candles.sort(key=lambda c: c["date_time_kst"])
+          candles = candles[-199:]
+
+          times = [
+              datetime.fromisoformat(c["date_time_kst"])
+              for c in candles
+          ]
+
+          assert len(times) >= 50, "Insufficient weekly candles"
+
+          assert times[-1] == boundary - timedelta(days=7), \
+              "Latest confirmed weekly candle missing"
+
+          assert all(
+              b - a == timedelta(days=7)
+              for a, b in zip(times, times[1:])
+          ), "Weekly candle continuity error"
+
+          data = {
+              "market": "KRW-BTC",
+              "timeframe": "1w",
+              "fetched_at_kst": now.isoformat(),
+              "last_confirmed_candle": candles[-1]["date_time_kst"],
+              "count": len(candles),
+              "candles": candles
+          }
+
+          with open("btc_weekly.json", "w") as f:
+              json.dump(data, f, indent=2)
+
+          print("Weekly candles:", len(candles))
+          print("Latest confirmed:", data["last_confirmed_candle"])
+          print("Validation passed")
+          PY
+
+      - name: Commit weekly data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btc_weekly.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update confirmed BTC weekly candles"
+          git pull --rebase origin main
+          git push origin main
