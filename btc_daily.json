@@ -1,7 +1,7 @@
 {
   "market": "KRW-BTC",
   "source": "https://api.bithumb.com/v1/candles/days?market=KRW-BTC&count=200",
-  "fetched_at_kst": "2026-12-18T11:46:08.340827+09:00",
+  "fetched_at_kst": "2026-12-18T14:38:11.541130+09:00",
   "candle_close_time_kst": "09:00",
   "last_confirmed_date": "2026-12-17",
   "count": 199,
