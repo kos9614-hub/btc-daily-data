@@ -1,19 +1,11 @@
 {
   "market": "KRW-BTC",
   "source": "https://api.bithumb.com/v1/candles/days?market=KRW-BTC&count=200",
-  "fetched_at_kst": "2026-12-20T23:52:59.051676+09:00",
+  "fetched_at_kst": "2026-12-21T04:21:57.303644+09:00",
   "candle_close_time_kst": "09:00",
   "last_confirmed_date": "2026-12-19",
-  "count": 199,
+  "count": 198,
   "candles": [
-    {
-      "date": "2026-06-04",
-      "open": 98958000,
-      "high": 98983000,
-      "low": 91495000,
-      "close": 95400000,
-      "volume": 1698.60901993
-    },
     {
       "date": "2026-06-05",
       "open": 95474000,
