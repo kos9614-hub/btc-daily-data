@@ -1,15 +1,17 @@
 {
   "market": "KRW-BTC",
   "timeframe": "240m",
-  "checked_at_kst": "2026-12-23T06:30:19.191585+09:00",
-  "last_candle_start_kst": "2026-12-23T00:00:00+09:00",
-  "last_candle_end_kst": "2026-12-23T04:00:00+09:00",
-  "open": 61672000,
-  "close": 61441000,
-  "change_pct": -0.375,
-  "previous_rsi14": 47.29,
-  "current_rsi14": 45.7,
-  "signals": [],
-  "alert": false,
+  "checked_at_kst": "2026-12-23T10:47:43.254012+09:00",
+  "last_candle_start_kst": "2026-12-23T04:00:00+09:00",
+  "last_candle_end_kst": "2026-12-23T08:00:00+09:00",
+  "open": 61452000,
+  "close": 65710000,
+  "change_pct": 6.929,
+  "previous_rsi14": 45.7,
+  "current_rsi14": 67.71,
+  "signals": [
+    "SHARP_RISE"
+  ],
+  "alert": true,
   "note": "Preliminary signals only. Daily candle confirms buy decisions."
 }
