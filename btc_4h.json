@@ -2,7 +2,7 @@
   "market": "KRW-BTC",
   "timeframe": "240m",
   "source": "https://api.bithumb.com/v1/candles/minutes/240?market=KRW-BTC&count=200",
-  "fetched_at_kst": "2026-12-29T16:25:19.218770+09:00",
+  "fetched_at_kst": "2026-12-29T19:04:35.015781+09:00",
   "last_confirmed_candle": "2026-12-29T12:00:00+09:00",
   "count": 199,
   "candles": [
