@@ -1,7 +1,7 @@
 {
   "market": "KRW-BTC",
   "timeframe": "240m",
-  "checked_at_kst": "2026-12-30T12:48:04.652488+09:00",
+  "checked_at_kst": "2026-12-30T15:50:58.341786+09:00",
   "last_candle_start_kst": "2026-12-30T08:00:00+09:00",
   "last_candle_end_kst": "2026-12-30T12:00:00+09:00",
   "open": 65003000,
