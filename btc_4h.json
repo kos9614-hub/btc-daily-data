@@ -2,26 +2,10 @@
   "market": "KRW-BTC",
   "timeframe": "240m",
   "source": "https://api.bithumb.com/v1/candles/minutes/240?market=KRW-BTC&count=200",
-  "fetched_at_kst": "2027-01-02T23:51:03.084149+09:00",
-  "last_confirmed_candle": "2027-01-02T16:00:00+09:00",
+  "fetched_at_kst": "2027-01-03T05:05:45.322184+09:00",
+  "last_confirmed_candle": "2027-01-03T00:00:00+09:00",
   "count": 199,
   "candles": [
-    {
-      "date_time_kst": "2026-11-30T16:00:00+09:00",
-      "open": 80928000,
-      "high": 80961000,
-      "low": 79967000,
-      "close": 80523000,
-      "volume": 83.99094773
-    },
-    {
-      "date_time_kst": "2026-11-30T20:00:00+09:00",
-      "open": 80524000,
-      "high": 80902000,
-      "low": 79507000,
-      "close": 80030000,
-      "volume": 120.63969545
-    },
     {
       "date_time_kst": "2026-12-01T00:00:00+09:00",
       "open": 80028000,
@@ -1597,6 +1581,22 @@
       "low": 63557000,
       "close": 64174000,
       "volume": 110.73075356
+    },
+    {
+      "date_time_kst": "2027-01-02T20:00:00+09:00",
+      "open": 64186000,
+      "high": 64244000,
+      "low": 63300000,
+      "close": 63438000,
+      "volume": 136.79642397
+    },
+    {
+      "date_time_kst": "2027-01-03T00:00:00+09:00",
+      "open": 63463000,
+      "high": 64822000,
+      "low": 62800000,
+      "close": 64364000,
+      "volume": 243.97824203
     }
   ]
 }
